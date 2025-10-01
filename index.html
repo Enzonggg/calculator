@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+  <title> calculator</title>
+
+</head>
+<body>
+  <div class="calculator">
+    <textarea id="display" readonly></textarea>
+    <div class="buttons">
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('/')">÷</button>
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('*')">×</button>
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('-')">−</button>
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="append('+')">+</button>
+      <button onclick="clearDisplay()" style="grid-column: span 4; background: rgb(46, 46, 172); color:white;">CLEAR</button>
+    </div>
+    
+    <audio id="error-sound" src="naiilang.mp3"></audio>
+  </div>
+  <script>
+    let display = document.getElementById("display");
+    let errorSound = document.getElementById("error-sound");
+    let lyricsInterval;
+
+    function append(value) {
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = "";
+      errorSound.pause();
+      errorSound.currentTime = 0;
+      clearInterval(lyricsInterval);
+    }
+
+    function calculate() {
+      try {
+        if (display.value === "2+2") {
+          display.value = "HI CRUSH ❤️";
+          return;
+        }
+        if (/[^0-9+\-*/.]/.test(display.value)) {
+          throw "Invalid Input!";
+        }
+        display.value = eval(display.value);
+      } catch (e) {
+        showKaraokeError();
+      }
+    }
+
+    function showKaraokeError() {
+      display.value = "Error!\n\n"; 
+      errorSound.play();
+
+      
+      let lyrics = [
+        [2, "Kasalanan ba'ng mahulog sa 'yo?"],
+        [13, "🎶 Tumingin ka sa akin, gusto kong linawin"],
+        [18, "🎵 Naiilang ka ba 'pag tayo lang dal'wa? 🎶"],
+        [21, "🎤 Sinasabi ko nga na atin ang mundo"],
+        [5, "🎤 Walang ibang tulad mo, whoa, whoa-oh-oh"]
+      ];
+
+      let i = 0;
+      lyricsInterval = setInterval(() => {
+        let currentTime = Math.floor(errorSound.currentTime);
+        if (i < lyrics.length && currentTime >= lyrics[i][0]) {
+  display.value = "Error!\n\n" + lyrics[i][1]; 
+  i++;
+}
+
+      }, 500); 
+    }
+  </script>
+
+</body>
+</html>
